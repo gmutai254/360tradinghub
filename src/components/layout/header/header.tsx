@@ -15,6 +15,7 @@ import AccountSwitcher from './account-switcher';
 import MenuItems from './menu-items';
 import MobileMenu from './mobile-menu';
 import './header.scss';
+import MyLogo from './logo/mylogo.png';
 
 const AppHeader = observer(() => {
     const { isDesktop } = useDevice();
@@ -170,14 +171,14 @@ const AppHeader = observer(() => {
                 ((!is_account_regenerating && !isAuthorizing && !activeLoginid) || authTimeout)
             ) {
                 return (
-                    <div className='auth-actions'>
-                        <Button tertiary onClick={handleLogin}>
-                            <Localize i18n_default_text='Log in' />
-                        </Button>
-                        <Button primary_light onClick={handleSignup}>
-                            <Localize i18n_default_text='Sign up' />
-                        </Button>
-                    </div>
+                   <div className='auth-actions'>
+    <Button  className='login-btn' onClick={handleLogin}>
+        <Localize i18n_default_text='Log in' />
+    </Button>
+    <Button className='signup-btn' onClick={handleSignup}>
+        <Localize i18n_default_text='Sign up' />
+    </Button>
+</div>
                 );
             }
             // Default: Show spinner during loading states or when authorizing
@@ -235,7 +236,11 @@ const AppHeader = observer(() => {
             >
                 <Wrapper variant='left'>
                     <MobileMenu onLogout={handleLogout} />
-                    <AppLogo />
+                    <div className='logo-section'>
+                        <img src={MyLogo} alt='360 Trading Hub Logo' className='my-logo' />
+                        <h2>360 <span>Trading Hub</span></h2>
+                       
+                    </div>
                     {isDesktop ? <MenuItems /> : renderAccountSection('left')}
                 </Wrapper>
                 <Wrapper variant='right'>{renderAccountSection('right')}</Wrapper>
