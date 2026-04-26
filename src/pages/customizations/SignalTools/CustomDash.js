@@ -1,30 +1,45 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+
+import { useStore } from '@/hooks/useStore';
+
 import './Customdash.css';
+import Dualbot from './Dualbot';
+import EliteFlow from './EliteFlow';
+import Higherlower from './Higherlower';
+import SignalHub from './Oracle';
 
 // Dummy Components for now
-const ComponentOne = () => <div className="dash-content"><h3>Market Overview</h3><p>Live trading charts would load here...</p></div>;
-const ComponentTwo = () => <div className="dash-content"><h3>Open Positions</h3><p>Your current active trades...</p></div>;
-const ComponentThree = () => <div className="dash-content"><h3>Order History</h3><p>Review your past performance...</p></div>;
-const ComponentFour = () => <div className="dash-content"><h3>Wallet & Funds</h3><p>Manage your Deriv deposits...</p></div>;
-const ComponentFive = () => <div className="dash-content"><h3>Settings</h3><p>Account and API configurations...</p></div>;
+
 
 const CustomDash = () => {
-    const [activeTab, setActiveTab] = useState('market');
+    const { dashboard } = useStore();
+    const [activeTab, setActiveTab] = useState(dashboard?.selected_signal_component || 'oracle');
 
     const tabs = [
-        { id: 'oracle', label: 'The Oracle', component: <ComponentOne /> },
-        { id: 'elite', label: 'Elite Flow', component: <ComponentTwo /> },
-        { id: 'hedge', label: 'Over5/Under4', component: <ComponentThree /> },
-        { id: 'updown', label: 'Up/Down', component: <ComponentFour /> },
-        { id: 'evenodd', label: 'Even/Odd', component: <ComponentFive /> },
+        { id: 'oracle', label: 'The Oracle', component: <SignalHub /> },
+        { id: 'elite', label: 'Elite Flow', component: <EliteFlow/> },
+        { id: 'hedge', label: 'Over5/Under4', component: <Dualbot/> },
+        { id: 'updown', label: 'Up/Down', component: <Higherlower /> },
+       
     ];
+
+    useEffect(() => {
+        dashboard?.setSelectedSignalComponent?.(activeTab);
+    }, [activeTab, dashboard]);
+
+    useEffect(() => {
+        const selectedComponent = dashboard?.selected_signal_component;
+        if (selectedComponent && selectedComponent !== activeTab) {
+            setActiveTab(selectedComponent);
+        }
+    }, [activeTab, dashboard?.selected_signal_component]);
 
     return (
         <div className='dash-container'>
             {/* Scrollable Tab Bar */}
             <div className='tab-wrapper'>
                 <div className='tab-scroll-container'>
-                    {tabs.map((tab) => (
+                    {tabs.map(tab => (
                         <button
                             key={tab.id}
                             className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`}
@@ -37,9 +52,7 @@ const CustomDash = () => {
             </div>
 
             {/* Dynamic Content Area */}
-            <div className='tab-view-area'>
-                {tabs.find(t => t.id === activeTab)?.component}
-            </div>
+            <div className='tab-view-area'>{tabs.find(t => t.id === activeTab)?.component}</div>
         </div>
     );
 };

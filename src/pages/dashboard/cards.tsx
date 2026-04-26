@@ -18,12 +18,12 @@ import {
 } from '@deriv/quill-icons/Illustration';
 import { Localize, localize } from '@deriv-com/translations';
 import { useDevice } from '@deriv-com/ui';
-import { FaRobot , FaRocket} from "react-icons/fa"
-import { FaComputer }from "react-icons/fa6"
-import { HiDevicePhoneMobile } from "react-icons/hi2";
-import { PiTrafficSignalBold } from "react-icons/pi";
+import { FaRobot, FaRocket } from 'react-icons/fa';
+import { FaComputer } from 'react-icons/fa6';
+import { HiDevicePhoneMobile } from 'react-icons/hi2';
+import { PiTrafficSignalBold } from 'react-icons/pi';
 
-import { LuChartArea } from "react-icons/lu";
+import { LuChartArea } from 'react-icons/lu';
 /* [AI] - Analytics event tracking removed - see migrate-docs/MONITORING_PACKAGES.md for re-implementation guide */
 /* [/AI] */
 import DashboardBotList from './bot-list/dashboard-bot-list';
@@ -61,16 +61,22 @@ const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => 
     };
 
     const actions: TCardArray[] = [
-       {
+        {
             id: 'my-computer',
             icon: is_mobile ? (
-                <HiDevicePhoneMobile size={48} color="#8684db" />
+                <HiDevicePhoneMobile size={48} color='#8684db' />
             ) : (
-                <FaComputer  size={48} color="#8684db"/>
+                <FaComputer size={48} color='#8684db' />
             ),
-            content: is_mobile 
-  ? <span style={{ fontWeight: 'bold' }}><Localize i18n_default_text='Import' /></span> 
-  : <span style={{ fontWeight: 'bold' }}><Localize i18n_default_text='Upload Bot' /></span>,
+            content: is_mobile ? (
+                <span style={{ fontWeight: 'bold' }}>
+                    <Localize i18n_default_text='Import' />
+                </span>
+            ) : (
+                <span style={{ fontWeight: 'bold' }}>
+                    <Localize i18n_default_text='Upload Bot' />
+                </span>
+            ),
             callback: () => {
                 openFileLoader();
                 rudderStackSendOpenEvent({
@@ -84,27 +90,28 @@ const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => 
 
         {
             id: 'bot-builder',
-            icon: <LuChartArea   size={48} color="#17ab0a" />,
-             content: <span style={{ fontWeight: 'bold' }}>
-            <Localize i18n_default_text='Smart Trader' />
-            </span>,
+            icon: <LuChartArea size={48} color='#17ab0a' />,
+            content: (
+                <span style={{ fontWeight: 'bold' }}>
+                    <Localize i18n_default_text='Smart Trader' />
+                </span>
+            ),
             callback: () => {
                 setActiveTab(DBOT_TABS.SMART_TRADER);
-               
             },
         },
-       
-   
 
         {
             id: 'quick-strategy',
-            icon: <FaRobot size={48} color="rgb(13, 148, 238)" />,
-            content: <span style={{ fontWeight: 'bold' }}>
-            <Localize i18n_default_text='Free Bots' />
-            </span>,
+            icon: <FaRobot size={48} color='rgb(13, 148, 238)' />,
+            content: (
+                <span style={{ fontWeight: 'bold' }}>
+                    <Localize i18n_default_text='Free Bots' />
+                </span>
+            ),
             callback: () => {
                 setActiveTab(DBOT_TABS.BOTS);
-                
+
                 rudderStackSendOpenEvent({
                     subpage_name: 'bot_builder',
                     subform_source: 'dashboard',
@@ -114,13 +121,14 @@ const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => 
         },
         {
             id: 'bot-builder',
-            icon: <PiTrafficSignalBold  size={48} color="#f5c609ff" />,
-            content: <span style={{ fontWeight: 'bold' }}>
-            <Localize i18n_default_text='Signal Tools' />
-            </span>,
+            icon: <PiTrafficSignalBold size={48} color='#f5c609ff' />,
+            content: (
+                <span style={{ fontWeight: 'bold' }}>
+                    <Localize i18n_default_text='Signal Tools' />
+                </span>
+            ),
             callback: () => {
                 setActiveTab(DBOT_TABS.SIGNALS);
-               
             },
         },
     ];
